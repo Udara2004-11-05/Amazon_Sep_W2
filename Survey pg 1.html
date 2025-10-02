@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prosoft Operations Survey - Page 1</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    h1 { text-align:center; color:#007BFF; }
+    h2 { text-align:center; color:#007BFF; font-weight: normal; }
+    label { font-size:20px; font-weight:bold; display:block; margin-top:20px; }
+    .option-group { margin-top:10px; font-size:18px; }
+    input[type="text"] { width:100%; padding:10px; font-size:18px; }
+    button { margin-top:20px; padding:12px 20px; font-size:20px; background:#007BFF; color:white; border:none; border-radius:5px; cursor:pointer; }
+    button:hover { background:#0056b3; }
+    #message { color:red; font-weight:bold; margin-top:10px; }
+  </style>
+</head>
+<body>
+
+<h1>Prosoft Operations Solutions</h1>
+<h2>Amazon September Wave 2</h2>
+
+<label>Name of the respondent</label>
+<input type="text" id="name" placeholder="Enter your name">
+
+<label>RQ1. Which of the following age groups do you belong to?</label>
+<div class="option-group">
+  <input type="radio" name="age" value="Less than 20 years"> Less than 20 years<br>
+  <input type="radio" name="age" value="20 - 29 years"> 20 - 29 years<br>
+  <input type="radio" name="age" value="30 - 55 years"> 30 - 55 years<br>
+  <input type="radio" name="age" value="56 years and above"> 56 years and above<br>
+</div>
+
+<label>RQ2. Gender of the respondent</label>
+<div class="option-group">
+  <input type="radio" name="gender" value="Male"> Male<br>
+  <input type="radio" name="gender" value="Female"> Female<br>
+</div>
+
+<button id="nextButton">Next</button>
+<p id="message"></p>
+
+<script>
+document.getElementById("nextButton").addEventListener("click", function(){
+  const name = document.getElementById("name").value.trim();
+  const age = document.querySelector('input[name="age"]:checked');
+  const gender = document.querySelector('input[name="gender"]:checked');
+
+  if(name === ""){
+    document.getElementById("message").innerText = "❌ Please enter your name.";
+    return;
+  }
+  if(!age){
+    document.getElementById("message").innerText = "❌ Please select your age group.";
+    return;
+  }
+  if(!gender){
+    document.getElementById("message").innerText = "❌ Please select your gender.";
+    return;
+  }
+
+  // Redirect to Survey pg 2.html with URL parameters
+  const params = new URLSearchParams();
+  params.append("name", name);
+  params.append("age", age.value);
+  params.append("gender", gender.value);
+
+  // Note the space in filename is encoded as %20 automatically
+  window.location.href = "Survey%20pg%202.html?" + params.toString();
+});
+</script>
+
+</body>
+</html>
